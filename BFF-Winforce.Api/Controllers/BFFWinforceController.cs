@@ -40,9 +40,10 @@ public sealed class BFFWinforceController : ControllerBase
     /// 2. Reenvío de la solicitud al endpoint de consulta Equifax del orquestador.
     /// 3. Retorno de la transacción devuelta por el orquestador.
     /// </remarks>
-    /// <param name="request">Documento y tipo de documento para la consulta Equifax.</param>
+    /// <param name="documento">Número de documento del cliente.</param>
+    /// <param name="tipoDocumento">Tipo de documento (1:DNI, 3:CE, 6:RUC).</param>
     /// <returns>Transacción de Winforce con la respuesta de Equifax o mensaje de error.</returns>
-    /// <response code="200">Score enviado por Equifax.</response>
+    /// <response code="200">Respuesta de Equifax con la transacción y los atributos del score crediticio.</response>
     /// <response code="502">No fue posible obtener respuesta del orquestador para Equifax.</response>
     /// <response code="503">El servicio del orquestador no está configurado.</response>
     [HttpGet("verificar-score-crediticio")]
