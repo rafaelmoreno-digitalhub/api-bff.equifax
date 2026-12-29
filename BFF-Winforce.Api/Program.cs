@@ -85,6 +85,28 @@ try
     // ── OpenAPI (nativo .NET 10) ──────────────────────────────────────────────
     builder.Services.AddOpenApi(options =>
     {
+        options.AddDocumentTransformer((document, context, cancellationToken) =>
+        {
+            document.Info.Title = "BFF Winforce";
+            document.Info.Description = "Backend for Frontend (BFF) de Winforce. Centraliza y adapta las solicitudes del canal consumidor para verificar el score crediticio mediante Equifax y calcular la decisión del modelo a través del orquestador."; 
+            document.Info.Version = "1.0.0";
+            return Task.CompletedTask;
+        });
+
+        options.AddOperationTransformer((operation, context, cancellationToken) =>
+        {
+            var path = context.Description.RelativePath ?? string.Empty;
+            if (operation.Responses.TryGetValue("200", out var response) && response.Content.TryGetValue("application/json", out var mediaType))
+            {
+                var example = path.Contains("auth/login", StringComparison.OrdinalIgnoreCase)
+                    ? """{"accessToken":"eyJhbGciOi..."}"""
+                    : path.Contains("verificar-score-crediticio", StringComparison.OrdinalIgnoreCase)
+                        ? """{"transactionId":"b21a58cf-e09d-43a2-a550-de0d5a692de0","status":"completed","interconnectResponse":{"personalInformation":{"documento":"45109962","tipoDocumento":"1","nombres":"CLIENTE DE PRUEBA"},"atributos":{"score_telco":493,"score_final":338}},"originalTransactionId":"b21a58cf-e09d-43a2-a550-de0d5a692de0"}"""
+                        : """{"decision":"APROBADO","score":338,"message":"Decisión calculada"}""";
+                mediaType.Example = System.Text.Json.Nodes.JsonNode.Parse(example);
+            }
+            return Task.CompletedTask;
+        });
         // Workaround: NullReferenceException en XmlCommentOperationTransformer
         // cuando metadata es null para parámetros sin ModelMetadata (.NET 10 bug)
         options.AddOperationTransformer((operation, context, ct) =>
