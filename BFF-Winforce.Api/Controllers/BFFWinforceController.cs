@@ -10,7 +10,7 @@ namespace BFF_Winforce.Api.Controllers;
 /// Expone endpoints que reenvían solicitudes al orquestador y devuelven su respuesta.
 /// </summary>
 [ApiController]
-[Route("api/v{version:apiVersion}/bff-winforce")]
+[Route("bff-winforce/api/v{version:apiVersion}")]
 [ApiVersion(1.0)]
 public sealed class BFFWinforceController : ControllerBase
 {
@@ -29,7 +29,7 @@ public sealed class BFFWinforceController : ControllerBase
     }
 
     /// <summary>
-    /// Consulta el score Equifax de un cliente a través del orquestador Winforce.
+    /// Verifica el score crediticio de un cliente consultando Equifax a través del orquestador Winforce.
     /// </summary>
     /// <remarks>
     /// Este endpoint actúa como BFF: recibe la solicitud del cliente y la reenvía
@@ -37,7 +37,7 @@ public sealed class BFFWinforceController : ControllerBase
     ///
     /// El proceso incluye:
     /// 1. Recepción del documento y tipo de documento del cliente.
-    /// 2. Reenvío de la solicitud al endpoint consulta-equifax del orquestador.
+    /// 2. Reenvío de la solicitud al endpoint de consulta Equifax del orquestador.
     /// 3. Retorno de la transacción devuelta por el orquestador.
     /// </remarks>
     /// <param name="request">Documento y tipo de documento para la consulta Equifax.</param>
@@ -45,15 +45,17 @@ public sealed class BFFWinforceController : ControllerBase
     /// <response code="200">Score enviado por Equifax.</response>
     /// <response code="502">No fue posible obtener respuesta del orquestador para Equifax.</response>
     /// <response code="503">El servicio del orquestador no está configurado.</response>
-    [HttpPost("consulta-equifax")]
+    [HttpGet("verificar-score-crediticio")]
     [Produces("application/json")]
     [ProducesResponseType(typeof(WinforceTransaction), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status502BadGateway)]
     [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
-    public async Task<IActionResult> ConsultaEquifax(
-        [FromBody] ConsultaEquifaxRequest request,
+    public async Task<IActionResult> VerificarScoreCrediticio(
+        [FromQuery(Name = "documento")] string documento,
+        [FromQuery(Name = "tipoDocumento")] string tipoDocumento,
         CancellationToken cancellationToken)
     {
+        var request = new ConsultaEquifaxRequest(documento, tipoDocumento);
         if (_orchestratorClient is null)
         {
             return StatusCode(StatusCodes.Status503ServiceUnavailable,
@@ -76,7 +78,7 @@ public sealed class BFFWinforceController : ControllerBase
     }
 
     /// <summary>
-    /// Obtiene la decisión del modelo a partir de la respuesta recibida del orquestador.
+    /// Calcula la decisión del modelo a partir de la respuesta de Equifax recibida.
     /// </summary>
     /// <remarks>
     /// Reenvía la transacción de Winforce al orquestador, que evalúa el modelo
@@ -87,7 +89,7 @@ public sealed class BFFWinforceController : ControllerBase
     /// <response code="200">Decisión calculada por el modelo.</response>
     /// <response code="502">No fue posible obtener respuesta del orquestador para el modelo.</response>
     /// <response code="503">El servicio del orquestador no está configurado.</response>
-    [HttpPost("consulta-modelo")]
+    [HttpPost("calcular-decision")]
     [Produces("application/json")]
     [ProducesResponseType(typeof(ConsultaModeloResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status502BadGateway)]
