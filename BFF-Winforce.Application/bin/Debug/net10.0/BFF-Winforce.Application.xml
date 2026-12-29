@@ -1,0 +1,146 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>BFF-Winforce.Application</name>
+    </assembly>
+    <members>
+        <member name="T:BFF_Winforce.Application.DependencyInjection">
+            <summary>
+            Registro de dependencias de la capa Application.
+            Llamar desde Program.cs: builder.Services.AddApplication()
+            </summary>
+        </member>
+        <member name="T:BFF_Winforce.Application.DTOs.ConsultaEquifaxRequest">
+            <summary>Solicitud de consulta de score Equifax.</summary>
+            <param name="Documento">Número de documento del cliente.</param>
+            <param name="TipoDocumento">Tipo de documento (1:DNI, 3:CE, 6:RUC).</param>
+        </member>
+        <member name="M:BFF_Winforce.Application.DTOs.ConsultaEquifaxRequest.#ctor(System.String,System.String)">
+            <summary>Solicitud de consulta de score Equifax.</summary>
+            <param name="Documento">Número de documento del cliente.</param>
+            <param name="TipoDocumento">Tipo de documento (1:DNI, 3:CE, 6:RUC).</param>
+        </member>
+        <member name="P:BFF_Winforce.Application.DTOs.ConsultaEquifaxRequest.Documento">
+            <summary>Número de documento del cliente.</summary>
+        </member>
+        <member name="P:BFF_Winforce.Application.DTOs.ConsultaEquifaxRequest.TipoDocumento">
+            <summary>Tipo de documento (1:DNI, 3:CE, 6:RUC).</summary>
+        </member>
+        <member name="T:BFF_Winforce.Application.DTOs.ConsultaModeloResponse">
+            <summary>Respuesta de la consulta del modelo de decisión.</summary>
+            <param name="Decision">Decisión calculada por el modelo.</param>
+        </member>
+        <member name="M:BFF_Winforce.Application.DTOs.ConsultaModeloResponse.#ctor(System.String)">
+            <summary>Respuesta de la consulta del modelo de decisión.</summary>
+            <param name="Decision">Decisión calculada por el modelo.</param>
+        </member>
+        <member name="P:BFF_Winforce.Application.DTOs.ConsultaModeloResponse.Decision">
+            <summary>Decisión calculada por el modelo.</summary>
+        </member>
+        <member name="T:BFF_Winforce.Application.DTOs.WinforceTransaction">
+            <summary>Transacción devuelta por el orquestador Winforce.</summary>
+            <param name="TransactionId">Identificador único de la transacción.</param>
+            <param name="Status">Estado de la transacción.</param>
+            <param name="InterconnectResponse">Respuesta del interconnect con la información del cliente.</param>
+            <param name="OriginalTransactionId">Identificador de la transacción original.</param>
+        </member>
+        <member name="M:BFF_Winforce.Application.DTOs.WinforceTransaction.#ctor(System.String,System.String,BFF_Winforce.Application.DTOs.InterconnectResponse,System.String)">
+            <summary>Transacción devuelta por el orquestador Winforce.</summary>
+            <param name="TransactionId">Identificador único de la transacción.</param>
+            <param name="Status">Estado de la transacción.</param>
+            <param name="InterconnectResponse">Respuesta del interconnect con la información del cliente.</param>
+            <param name="OriginalTransactionId">Identificador de la transacción original.</param>
+        </member>
+        <member name="P:BFF_Winforce.Application.DTOs.WinforceTransaction.TransactionId">
+            <summary>Identificador único de la transacción.</summary>
+        </member>
+        <member name="P:BFF_Winforce.Application.DTOs.WinforceTransaction.Status">
+            <summary>Estado de la transacción.</summary>
+        </member>
+        <member name="P:BFF_Winforce.Application.DTOs.WinforceTransaction.InterconnectResponse">
+            <summary>Respuesta del interconnect con la información del cliente.</summary>
+        </member>
+        <member name="P:BFF_Winforce.Application.DTOs.WinforceTransaction.OriginalTransactionId">
+            <summary>Identificador de la transacción original.</summary>
+        </member>
+        <member name="T:BFF_Winforce.Application.DTOs.InterconnectResponse">
+            <summary>Respuesta del interconnect.</summary>
+            <param name="PersonalInformation">Información personal del cliente.</param>
+            <param name="Atributos">Atributos adicionales devueltos por el interconnect.</param>
+        </member>
+        <member name="M:BFF_Winforce.Application.DTOs.InterconnectResponse.#ctor(BFF_Winforce.Application.DTOs.PersonalInformation,System.Collections.Generic.Dictionary{System.String,System.Text.Json.JsonElement})">
+            <summary>Respuesta del interconnect.</summary>
+            <param name="PersonalInformation">Información personal del cliente.</param>
+            <param name="Atributos">Atributos adicionales devueltos por el interconnect.</param>
+        </member>
+        <member name="P:BFF_Winforce.Application.DTOs.InterconnectResponse.PersonalInformation">
+            <summary>Información personal del cliente.</summary>
+        </member>
+        <member name="P:BFF_Winforce.Application.DTOs.InterconnectResponse.Atributos">
+            <summary>Atributos adicionales devueltos por el interconnect.</summary>
+        </member>
+        <member name="T:BFF_Winforce.Application.DTOs.PersonalInformation">
+            <summary>Información personal del cliente.</summary>
+            <param name="Documento">Número de documento del cliente.</param>
+            <param name="TipoDocumento">Tipo de documento.</param>
+            <param name="Nombres">Nombres del cliente.</param>
+        </member>
+        <member name="M:BFF_Winforce.Application.DTOs.PersonalInformation.#ctor(System.String,System.String,System.String)">
+            <summary>Información personal del cliente.</summary>
+            <param name="Documento">Número de documento del cliente.</param>
+            <param name="TipoDocumento">Tipo de documento.</param>
+            <param name="Nombres">Nombres del cliente.</param>
+        </member>
+        <member name="P:BFF_Winforce.Application.DTOs.PersonalInformation.Documento">
+            <summary>Número de documento del cliente.</summary>
+        </member>
+        <member name="P:BFF_Winforce.Application.DTOs.PersonalInformation.TipoDocumento">
+            <summary>Tipo de documento.</summary>
+        </member>
+        <member name="P:BFF_Winforce.Application.DTOs.PersonalInformation.Nombres">
+            <summary>Nombres del cliente.</summary>
+        </member>
+        <member name="T:BFF_Winforce.Application.Interfaces.ICacheService">
+            <summary>
+            Contrato de caché. La implementación concreta (Redis) vive en Infrastructure.
+            Inyecta esta interfaz en los servicios que necesiten caché — nunca StackExchange.Redis directamente.
+            </summary>
+        </member>
+        <member name="M:BFF_Winforce.Application.Interfaces.ICacheService.GetAsync``1(System.String,System.Threading.CancellationToken)">
+            <summary>Obtiene un valor del caché. Retorna null si no existe o expiró.</summary>
+        </member>
+        <member name="M:BFF_Winforce.Application.Interfaces.ICacheService.SetAsync``1(System.String,``0,System.Nullable{System.TimeSpan},System.Threading.CancellationToken)">
+            <summary>Guarda un valor en el caché con tiempo de expiración opcional (default: 10 min).</summary>
+        </member>
+        <member name="M:BFF_Winforce.Application.Interfaces.ICacheService.RemoveAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Elimina una entrada del caché (útil al actualizar o eliminar la entidad).</summary>
+        </member>
+        <member name="M:BFF_Winforce.Application.Interfaces.ICacheService.GetOrSetAsync``1(System.String,System.Func{System.Threading.Tasks.Task{``0}},System.Nullable{System.TimeSpan},System.Threading.CancellationToken)">
+            <summary>
+            Patrón Cache-Aside: devuelve el valor cacheado si existe; si no, ejecuta <paramref name="factory"/>,
+            guarda el resultado y lo retorna. Evita escribir el patrón if/get/set manualmente en cada servicio.
+            </summary>
+        </member>
+        <member name="T:BFF_Winforce.Application.Interfaces.IHttpService">
+            <summary>
+            Contrato para consumir APIs HTTP externas.
+            Implementado en Infrastructure con RestSharp.
+            </summary>
+        </member>
+        <member name="T:BFF_Winforce.Application.Interfaces.IMessageBus">
+            <summary>
+            Contrato para publicar mensajes a un bus de mensajería (RabbitMQ).
+            La implementación concreta vive en Infrastructure.
+            Inyecta esta interfaz en servicios que necesiten publicar eventos o comandos asincrónicos.
+            </summary>
+        </member>
+        <member name="M:BFF_Winforce.Application.Interfaces.IMessageBus.PublishAsync``1(System.String,System.String,``0,System.Threading.CancellationToken)">
+            <summary>
+            Publica un mensaje serializado como JSON en el exchange indicado.
+            </summary>
+            <param name="exchange">Nombre del exchange (vacío = default exchange).</param>
+            <param name="routingKey">Routing key (= nombre de la cola en el default exchange).</param>
+            <param name="message">Objeto a serializar y publicar.</param>
+        </member>
+    </members>
+</doc>

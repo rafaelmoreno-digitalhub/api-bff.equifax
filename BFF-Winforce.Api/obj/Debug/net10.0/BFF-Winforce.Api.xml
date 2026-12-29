@@ -1,0 +1,169 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>BFF-Winforce.Api</name>
+    </assembly>
+    <members>
+        <member name="M:BFF_Winforce.Api.Controllers.AuthController.Login(BFF_Winforce.Api.Controllers.LoginRequest)">
+            <summary>Obtiene un token JWT a partir de credenciales.</summary>
+        </member>
+        <member name="T:BFF_Winforce.Api.Controllers.LoginRequest">
+            <summary>Credenciales de inicio de sesión.</summary>
+            <param name="Email">Correo electrónico del usuario.</param>
+            <param name="Password">Contraseña del usuario.</param>
+        </member>
+        <member name="M:BFF_Winforce.Api.Controllers.LoginRequest.#ctor(System.String,System.String)">
+            <summary>Credenciales de inicio de sesión.</summary>
+            <param name="Email">Correo electrónico del usuario.</param>
+            <param name="Password">Contraseña del usuario.</param>
+        </member>
+        <member name="P:BFF_Winforce.Api.Controllers.LoginRequest.Email">
+            <summary>Correo electrónico del usuario.</summary>
+        </member>
+        <member name="P:BFF_Winforce.Api.Controllers.LoginRequest.Password">
+            <summary>Contraseña del usuario.</summary>
+        </member>
+        <member name="T:BFF_Winforce.Api.Controllers.BFFWinforceController">
+            <summary>
+            Controller BFF para operaciones de integración con el orquestador Winforce.
+            Expone endpoints que reenvían solicitudes al orquestador y devuelven su respuesta.
+            </summary>
+        </member>
+        <member name="M:BFF_Winforce.Api.Controllers.BFFWinforceController.#ctor(BFF_Winforce.Application.Interfaces.IWinforceOrchestratorClient)">
+            <summary>
+            Constructor del controller.
+            </summary>
+            <param name="orchestratorClient">
+            Cliente del orquestador Winforce. Es opcional: si la URL del orquestador
+            no está configurada en ExternalServices, los endpoints responden 503.
+            </param>
+        </member>
+        <member name="M:BFF_Winforce.Api.Controllers.BFFWinforceController.ConsultaEquifax(BFF_Winforce.Application.DTOs.ConsultaEquifaxRequest,System.Threading.CancellationToken)">
+             <summary>
+             Consulta el score Equifax de un cliente a través del orquestador Winforce.
+             </summary>
+             <remarks>
+             Este endpoint actúa como BFF: recibe la solicitud del cliente y la reenvía
+             al orquestador Winforce, que a su vez consulta la API de Equifax.
+            
+             El proceso incluye:
+             1. Recepción del documento y tipo de documento del cliente.
+             2. Reenvío de la solicitud al endpoint consulta-equifax del orquestador.
+             3. Retorno de la transacción devuelta por el orquestador.
+             </remarks>
+             <param name="request">Documento y tipo de documento para la consulta Equifax.</param>
+             <returns>Transacción de Winforce con la respuesta de Equifax o mensaje de error.</returns>
+             <response code="200">Score enviado por Equifax.</response>
+             <response code="502">No fue posible obtener respuesta del orquestador para Equifax.</response>
+             <response code="503">El servicio del orquestador no está configurado.</response>
+        </member>
+        <member name="M:BFF_Winforce.Api.Controllers.BFFWinforceController.ConsultaModelo(BFF_Winforce.Application.DTOs.WinforceTransaction,System.Threading.CancellationToken)">
+            <summary>
+            Obtiene la decisión del modelo a partir de la respuesta recibida del orquestador.
+            </summary>
+            <remarks>
+            Reenvía la transacción de Winforce al orquestador, que evalúa el modelo
+            de decisión y retorna el resultado.
+            </remarks>
+            <param name="request">Transacción de Winforce para la consulta del modelo.</param>
+            <returns>Decisión calculada por el modelo o mensaje de error.</returns>
+            <response code="200">Decisión calculada por el modelo.</response>
+            <response code="502">No fue posible obtener respuesta del orquestador para el modelo.</response>
+            <response code="503">El servicio del orquestador no está configurado.</response>
+        </member>
+        <member name="M:BFF_Winforce.Api.Extensions.HealthCheckEndpointExtensions.MapHealthCheckEndpoints(Microsoft.AspNetCore.Builder.WebApplication)">
+            <summary>
+            Registra el endpoint GET /health como público.
+            Configurar los checks en Infrastructure/DependencyInjection.cs.
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "T:BFF_Winforce.Api.Filters.ValidationFilter" -->
+        <member name="T:BFF_Winforce.Api.Logging.BFF_WinforceJsonFormatter">
+            <summary>
+            Formatea cada log event como un JSON con el shape estándar de la plataforma BFF_Winforce.
+            Campos: timestamp, level, service, version, environment, traceId, spanId,
+                    correlationId, userId, message, exception, context{}, http{}.
+            </summary>
+        </member>
+        <member name="M:BFF_Winforce.Api.Logging.BFF_WinforceJsonFormatter.ExtractGroup(Serilog.Events.LogEvent,System.String)">
+            <summary>
+            Extrae propiedades con prefijo "Prefix." (ej: "Context.module") o una propiedad
+            destructurada {@Prefix} (ej: {@Context}) y las agrupa en un Dictionary.
+            </summary>
+        </member>
+        <member name="M:BFF_Winforce.Api.Logging.BFF_WinforceJsonFormatter.ExtractHttp(Serilog.Events.LogEvent)">
+            <summary>
+            Construye el objeto http{} unificando las propiedades que inyecta
+            UseSerilogRequestLogging (RequestMethod, RequestPath, StatusCode, Elapsed)
+            y las que agrega LogEnrichmentMiddleware / enrichDiagnosticContext.
+            </summary>
+        </member>
+        <member name="T:BFF_Winforce.Api.Middleware.LogEnrichmentMiddleware">
+             <summary>
+             Inyecta CorrelationId y UserId en el LogContext de Serilog para cada request.
+            
+             CorrelationId: toma el header "X-Correlation-Id" o genera uno nuevo (GUID corto).
+                            Lo devuelve en la respuesta como "X-Correlation-Id".
+             UserId:        extrae el claim "sub" o NameIdentifier del JWT autenticado.
+             </summary>
+        </member>
+        <member name="M:BFF_Winforce.Api.Middleware.LogEnrichmentMiddleware.#ctor(Microsoft.AspNetCore.Http.RequestDelegate)">
+             <summary>
+             Inyecta CorrelationId y UserId en el LogContext de Serilog para cada request.
+            
+             CorrelationId: toma el header "X-Correlation-Id" o genera uno nuevo (GUID corto).
+                            Lo devuelve en la respuesta como "X-Correlation-Id".
+             UserId:        extrae el claim "sub" o NameIdentifier del JWT autenticado.
+             </summary>
+        </member>
+        <member name="T:Program">
+            <summary>
+            Auto-generated public partial Program class for top-level statement apps.
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type)">
+            <summary>
+            Generates a documentation comment ID for a type.
+            Example: T:Namespace.Outer+Inner`1 becomes T:Namespace.Outer.Inner`1
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.PropertyInfo)">
+            <summary>
+            Generates a documentation comment ID for a property.
+            Example: P:Namespace.ContainingType.PropertyName or for an indexer P:Namespace.ContainingType.Item(System.Int32)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type,System.String)">
+            <summary>
+            Generates a documentation comment ID for a property given its container type and property name.
+            Example: P:Namespace.ContainingType.PropertyName
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.MethodInfo)">
+            <summary>
+            Generates a documentation comment ID for a method (or constructor).
+            For example:
+              M:Namespace.ContainingType.MethodName(ParamType1,ParamType2)~ReturnType
+              M:Namespace.ContainingType.#ctor(ParamType)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.GetTypeDocId(System.Type,System.Boolean,System.Boolean)">
+            <summary>
+            Generates a documentation ID string for a type.
+            This method handles nested types (replacing '+' with '.'),
+            generic types, arrays, pointers, by-ref types, and generic parameters.
+            The <paramref name="includeGenericArguments"/> flag controls whether
+            constructed generic type arguments are emitted, while <paramref name="omitGenericArity"/>
+            controls whether the generic arity marker (e.g. "`1") is appended.
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.NormalizeDocId(System.String)">
+            <summary>
+            Normalizes a documentation comment ID to match the compiler-style format.
+            Strips the return type suffix for ordinary methods but retains it for conversion operators.
+            </summary>
+            <param name="docId">The documentation comment ID to normalize.</param>
+            <returns>The normalized documentation comment ID.</returns>
+        </member>
+    </members>
+</doc>
