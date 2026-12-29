@@ -102,7 +102,7 @@ try
                     ? """{"accessToken":"eyJhbGciOi..."}"""
                     : path.Contains("verificar-score-crediticio", StringComparison.OrdinalIgnoreCase)
                         ? """{"transactionId":"b21a58cf-e09d-43a2-a550-de0d5a692de0","status":"completed","interconnectResponse":{"personalInformation":{"documento":"45109962","tipoDocumento":"1","nombres":"CLIENTE DE PRUEBA"},"atributos":{"score_telco":493,"score_final":338}},"originalTransactionId":"b21a58cf-e09d-43a2-a550-de0d5a692de0"}"""
-                        : """{"decision":"APROBADO","score":338,"message":"Decisión calculada"}""";
+                        : """{"decision":"APROBADO"}""";
                 mediaType.Example = System.Text.Json.Nodes.JsonNode.Parse(example);
             }
             return Task.CompletedTask;
