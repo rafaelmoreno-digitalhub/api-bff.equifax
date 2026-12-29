@@ -96,6 +96,22 @@ try
         options.AddOperationTransformer((operation, context, cancellationToken) =>
         {
             var path = context.Description.RelativePath ?? string.Empty;
+            if (path.Contains("auth/login", StringComparison.OrdinalIgnoreCase))
+            {
+                operation.Summary = "Iniciar sesión";
+                operation.Description = "Valida las credenciales del usuario y devuelve un token JWT.";
+            }
+            else if (path.Contains("verificar-score-crediticio", StringComparison.OrdinalIgnoreCase))
+            {
+                operation.Summary = "Verificar score crediticio";
+                operation.Description = "Recibe el número y tipo de documento por query, consulta Equifax mediante el orquestador Winforce y devuelve la transacción con los atributos del score.";
+            }
+            else if (path.Contains("calcular-decision", StringComparison.OrdinalIgnoreCase))
+            {
+                operation.Summary = "Calcular decisión";
+                operation.Description = "Recibe la transacción Equifax en formato JSON y solicita al orquestador Winforce el cálculo de la decisión del modelo.";
+            }
+
             if (operation.Responses.TryGetValue("200", out var response) && response.Content.TryGetValue("application/json", out var mediaType))
             {
                 var example = path.Contains("auth/login", StringComparison.OrdinalIgnoreCase)
