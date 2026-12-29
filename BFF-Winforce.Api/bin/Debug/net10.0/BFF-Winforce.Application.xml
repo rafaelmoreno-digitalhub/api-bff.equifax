@@ -10,22 +10,6 @@
             Llamar desde Program.cs: builder.Services.AddApplication()
             </summary>
         </member>
-        <member name="T:BFF_Winforce.Application.DTOs.ConsultaEquifaxRequest">
-            <summary>Solicitud de consulta de score Equifax.</summary>
-            <param name="Documento">Número de documento del cliente.</param>
-            <param name="TipoDocumento">Tipo de documento (1:DNI, 3:CE, 6:RUC).</param>
-        </member>
-        <member name="M:BFF_Winforce.Application.DTOs.ConsultaEquifaxRequest.#ctor(System.String,System.String)">
-            <summary>Solicitud de consulta de score Equifax.</summary>
-            <param name="Documento">Número de documento del cliente.</param>
-            <param name="TipoDocumento">Tipo de documento (1:DNI, 3:CE, 6:RUC).</param>
-        </member>
-        <member name="P:BFF_Winforce.Application.DTOs.ConsultaEquifaxRequest.Documento">
-            <summary>Número de documento del cliente.</summary>
-        </member>
-        <member name="P:BFF_Winforce.Application.DTOs.ConsultaEquifaxRequest.TipoDocumento">
-            <summary>Tipo de documento (1:DNI, 3:CE, 6:RUC).</summary>
-        </member>
         <member name="T:BFF_Winforce.Application.DTOs.ConsultaModeloResponse">
             <summary>Respuesta de la consulta del modelo de decisión.</summary>
             <param name="Decision">Decisión calculada por el modelo.</param>

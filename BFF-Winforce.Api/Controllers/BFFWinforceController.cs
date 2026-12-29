@@ -42,6 +42,7 @@ public sealed class BFFWinforceController : ControllerBase
     /// </remarks>
     /// <param name="documento">Número de documento del cliente.</param>
     /// <param name="tipoDocumento">Tipo de documento (1:DNI, 3:CE, 6:RUC).</param>
+    /// <param name="cancellationToken">Token de cancelación para la operación asíncrona.</param>
     /// <returns>Transacción de Winforce con la respuesta de Equifax o mensaje de error.</returns>
     /// <response code="200">Respuesta de Equifax con la transacción y los atributos del score crediticio.</response>
     /// <response code="502">No fue posible obtener respuesta del orquestador para Equifax.</response>
@@ -56,7 +57,6 @@ public sealed class BFFWinforceController : ControllerBase
         [FromQuery(Name = "tipoDocumento")] string tipoDocumento,
         CancellationToken cancellationToken)
     {
-        var request = new ConsultaEquifaxRequest(documento, tipoDocumento);
         if (_orchestratorClient is null)
         {
             return StatusCode(StatusCodes.Status503ServiceUnavailable,
@@ -65,7 +65,7 @@ public sealed class BFFWinforceController : ControllerBase
 
         try
         {
-            var response = await _orchestratorClient.ConsultaEquifaxAsync(request, cancellationToken);
+            var response = await _orchestratorClient.ConsultaEquifaxAsync(documento, tipoDocumento, cancellationToken);
             return response is null
                 ? StatusCode(StatusCodes.Status502BadGateway,
                     new { message = "El orquestador no devolvió una respuesta válida para Equifax." })

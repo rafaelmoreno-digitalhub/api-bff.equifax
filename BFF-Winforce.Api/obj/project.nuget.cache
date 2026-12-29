@@ -2,7 +2,7 @@
   "version": 2,
   "dgSpecHash": "UJpRQSiaZLU=",
   "success": true,
-  "projectFilePath": "D:\\WIN 3.0\\BFF-Winforce\\BFF-Winforce.Api\\BFF-Winforce.Api.csproj",
+  "projectFilePath": "D:\\WIN 3.0\\BFF-Winforce\\bff-winforce.api\\BFF-Winforce.Api.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Usuario\\.nuget\\packages\\asp.versioning.abstractions\\10.0.0\\asp.versioning.abstractions.10.0.0.nupkg.sha512",
     "C:\\Users\\Usuario\\.nuget\\packages\\asp.versioning.http\\10.0.0\\asp.versioning.http.10.0.0.nupkg.sha512",
@@ -56,9 +56,9 @@
       "code": "NU1903",
       "level": "Warning",
       "message": "El paquete \"Microsoft.OpenApi\" 2.0.0 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc",
-      "projectPath": "D:\\WIN 3.0\\BFF-Winforce\\BFF-Winforce.Api\\BFF-Winforce.Api.csproj",
+      "projectPath": "D:\\WIN 3.0\\BFF-Winforce\\bff-winforce.api\\BFF-Winforce.Api.csproj",
       "warningLevel": 1,
-      "filePath": "D:\\WIN 3.0\\BFF-Winforce\\BFF-Winforce.Api\\BFF-Winforce.Api.csproj",
+      "filePath": "D:\\WIN 3.0\\BFF-Winforce\\bff-winforce.api\\BFF-Winforce.Api.csproj",
       "libraryId": "Microsoft.OpenApi",
       "targetGraphs": [
         "net10.0"
@@ -68,9 +68,9 @@
       "code": "NU1902",
       "level": "Warning",
       "message": "El paquete \"MySqlConnector\" 2.4.0 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-473q-m89c-ghf8",
-      "projectPath": "D:\\WIN 3.0\\BFF-Winforce\\BFF-Winforce.Api\\BFF-Winforce.Api.csproj",
+      "projectPath": "D:\\WIN 3.0\\BFF-Winforce\\bff-winforce.api\\BFF-Winforce.Api.csproj",
       "warningLevel": 1,
-      "filePath": "D:\\WIN 3.0\\BFF-Winforce\\BFF-Winforce.Api\\BFF-Winforce.Api.csproj",
+      "filePath": "D:\\WIN 3.0\\BFF-Winforce\\bff-winforce.api\\BFF-Winforce.Api.csproj",
       "libraryId": "MySqlConnector",
       "targetGraphs": [
         "net10.0"

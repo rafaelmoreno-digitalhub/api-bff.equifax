@@ -9,16 +9,16 @@ namespace BFF_Winforce.Application.DTOs;
 /// <param name="InterconnectResponse">Respuesta del interconnect con la información del cliente.</param>
 /// <param name="OriginalTransactionId">Identificador de la transacción original.</param>
 public sealed record WinforceTransaction(
-    [property: JsonPropertyName("transactionId")] string TransactionId,
-    [property: JsonPropertyName("status")] string Status,
-    [property: JsonPropertyName("interconnectResponse")] InterconnectResponse InterconnectResponse,
-    [property: JsonPropertyName("originalTransactionId")] string OriginalTransactionId);
+    [property: JsonPropertyName("idTransaccion")] string TransactionId,
+    [property: JsonPropertyName("estado")] string Status,
+    [property: JsonPropertyName("respuestaInterconexion")] InterconnectResponse InterconnectResponse,
+    [property: JsonPropertyName("idTransaccionOriginal")] string OriginalTransactionId);
 
 /// <summary>Respuesta del interconnect.</summary>
 /// <param name="PersonalInformation">Información personal del cliente.</param>
 /// <param name="Atributos">Atributos adicionales devueltos por el interconnect.</param>
 public sealed record InterconnectResponse(
-    [property: JsonPropertyName("personalInformation")] PersonalInformation PersonalInformation,
+    [property: JsonPropertyName("informacionPersonal")] PersonalInformation PersonalInformation,
     [property: JsonPropertyName("atributos")] Dictionary<string, JsonElement> Atributos);
 
 /// <summary>Información personal del cliente.</summary>

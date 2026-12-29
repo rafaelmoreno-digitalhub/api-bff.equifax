@@ -15,3 +15,21 @@ D:\WIN 3.0\BFF-Winforce\BFF-Winforce.Application\obj\Debug\net10.0\BFF-Winforce.
 D:\WIN 3.0\BFF-Winforce\BFF-Winforce.Application\obj\Debug\net10.0\ref\BFF-Winforce.Application.dll
 D:\WIN 3.0\BFF-Winforce\BFF-Winforce.Application\bin\Debug\net10.0\BFF-Winforce.Application.xml
 D:\WIN 3.0\BFF-Winforce\BFF-Winforce.Application\obj\Debug\net10.0\BFF-Winforce.Application.xml
+D:\RM\api-bff.equifax\BFF-Winforce.Application\bin\Debug\net10.0\BFF-Winforce.Application.deps.json
+D:\RM\api-bff.equifax\BFF-Winforce.Application\bin\Debug\net10.0\BFF-Winforce.Application.dll
+D:\RM\api-bff.equifax\BFF-Winforce.Application\bin\Debug\net10.0\BFF-Winforce.Application.pdb
+D:\RM\api-bff.equifax\BFF-Winforce.Application\bin\Debug\net10.0\BFF-Winforce.Application.xml
+D:\RM\api-bff.equifax\BFF-Winforce.Application\bin\Debug\net10.0\BFF-Winforce.Domain.dll
+D:\RM\api-bff.equifax\BFF-Winforce.Application\bin\Debug\net10.0\BFF-Winforce.Domain.pdb
+D:\RM\api-bff.equifax\BFF-Winforce.Application\obj\Debug\net10.0\BFF-Winforce.Application.csproj.AssemblyReference.cache
+D:\RM\api-bff.equifax\BFF-Winforce.Application\obj\Debug\net10.0\BFF-Winforce.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\RM\api-bff.equifax\BFF-Winforce.Application\obj\Debug\net10.0\BFF-Winforce.Application.AssemblyInfoInputs.cache
+D:\RM\api-bff.equifax\BFF-Winforce.Application\obj\Debug\net10.0\BFF-Winforce.Application.AssemblyInfo.cs
+D:\RM\api-bff.equifax\BFF-Winforce.Application\obj\Debug\net10.0\BFF-Winforce.Application.csproj.CoreCompileInputs.cache
+D:\RM\api-bff.equifax\BFF-Winforce.Application\obj\Debug\net10.0\BFF-Winforce.Application.sourcelink.json
+D:\RM\api-bff.equifax\BFF-Winforce.Application\obj\Debug\net10.0\BFF-Winf.630EB513.Up2Date
+D:\RM\api-bff.equifax\BFF-Winforce.Application\obj\Debug\net10.0\BFF-Winforce.Application.dll
+D:\RM\api-bff.equifax\BFF-Winforce.Application\obj\Debug\net10.0\refint\BFF-Winforce.Application.dll
+D:\RM\api-bff.equifax\BFF-Winforce.Application\obj\Debug\net10.0\BFF-Winforce.Application.xml
+D:\RM\api-bff.equifax\BFF-Winforce.Application\obj\Debug\net10.0\BFF-Winforce.Application.pdb
+D:\RM\api-bff.equifax\BFF-Winforce.Application\obj\Debug\net10.0\ref\BFF-Winforce.Application.dll

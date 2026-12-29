@@ -19,11 +19,12 @@ public sealed class WinforceOrchestratorHttpService : HttpServiceBase, IWinforce
     }
 
     public Task<WinforceTransaction?> ConsultaEquifaxAsync(
-        ConsultaEquifaxRequest request,
+        string documento,
+        string tipoDocumento,
         CancellationToken cancellationToken = default) =>
-        PostAsync<ConsultaEquifaxRequest, WinforceTransaction>(
-            _consultaEquifaxPath,
-            request,
+        GetAsync<WinforceTransaction>(
+            $"{_consultaEquifaxPath}?documento={Uri.EscapeDataString(documento)}" +
+            $"&tipoDocumento={Uri.EscapeDataString(tipoDocumento)}",
             cancellationToken);
 
     public Task<ConsultaModeloResponse?> ConsultaModeloAsync(

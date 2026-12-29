@@ -5,7 +5,8 @@ namespace BFF_Winforce.Application.Interfaces;
 public interface IWinforceOrchestratorClient
 {
     Task<WinforceTransaction?> ConsultaEquifaxAsync(
-        ConsultaEquifaxRequest request,
+        string documento,
+        string tipoDocumento,
         CancellationToken cancellationToken = default);
 
     Task<ConsultaModeloResponse?> ConsultaModeloAsync(

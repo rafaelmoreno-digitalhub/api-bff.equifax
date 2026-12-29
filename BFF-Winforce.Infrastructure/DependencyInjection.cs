@@ -105,7 +105,8 @@ public static class DependencyInjection
         if (!string.IsNullOrWhiteSpace(orchestratorUrl))
         {
             var consultaEquifaxPath =
-                configuration["ExternalServices:Orchestrator:ConsultaEquifaxPath"] ?? "consulta-Equifax";
+                configuration["ExternalServices:Orchestrator:ConsultaEquifaxPath"]
+                ?? "api-sales-management-v2/api/v2/informacion-crediticia";
             var consultaModeloPath =
                 configuration["ExternalServices:Orchestrator:ConsultaModeloPath"] ?? "consulta-modelo";
 
