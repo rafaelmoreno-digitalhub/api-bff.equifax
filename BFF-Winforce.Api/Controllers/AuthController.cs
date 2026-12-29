@@ -6,7 +6,7 @@ using BFF_Winforce.Application.Interfaces;
 namespace BFF_Winforce.Api.Controllers;
 
 [ApiController]
-[Route("api/v{version:apiVersion}/auth")]
+[Route("bff-winforce/api/v{version:apiVersion}/auth")]
 [ApiVersion(1.0)]
 public sealed class AuthController : ControllerBase
 {
@@ -21,6 +21,9 @@ public sealed class AuthController : ControllerBase
 
     /// <summary>Obtiene un token JWT a partir de credenciales.</summary>
     [HttpPost("login")]
+    [Produces("application/json")]
+    [ProducesResponseType(typeof(object), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [AllowAnonymous]
     public IActionResult Login([FromBody] LoginRequest request)
     {
